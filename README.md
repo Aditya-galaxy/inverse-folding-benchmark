@@ -39,16 +39,28 @@ The structures are split deterministically (`seed=42`) into:
 
 352 structures passed quality filtering, split **by sequence-similarity cluster** into 231 training,
 61 validation and 60 test. The test set is scored once, after training, with the checkpoint chosen
-on validation. Every figure averages 10 decoding orders per structure, and intervals resample
-structures rather than residues.
+on validation. Every figure averages 10 decoding orders per structure.
 
-| Model / Baseline | Recovery | 95% CI over structures | Perplexity |
-|---|---|---|---|
-| Untrained ProteinMPNN | 4.91% | — | 38.10 |
-| Random guessing | 5.00% | — | 20.00 |
-| Frequency baseline (always Leu) | 9.37% | — | — |
-| **Trained here (231 structures)** | **31.72%** | **[28.3%, 35.5%]** | 34.23 |
-| Pretrained, full PDB (Dauparas et al. 2022) | 55.74% | [54.3%, 57.1%] | 4.00 |
+Intervals are given over two resampling units, because the choice matters here. Resampling
+structures treats each of the 60 as one observation. But the test set's 60 structures occupy only
+**27 sequence-similarity clusters**, and the largest holds **20 HIV-1 protease entries**, so that
+choice counts 20 near-duplicates as 20 independent pieces of evidence. The cluster is the stricter
+unit and it is the one this benchmark's own split is built on, so the cluster interval is the one
+to quote. `scripts/cluster_interval.py` computes both from the saved per-structure recoveries.
+
+| Model / Baseline | Recovery | 95% CI over clusters (27) | 95% CI over structures (60) | Perplexity |
+|---|---|---|---|---|
+| Untrained ProteinMPNN | 4.91% | — | — | 38.10 |
+| Random guessing | 5.00% | — | — | 20.00 |
+| Frequency baseline (always Leu) | 9.37% | — | — | — |
+| **Trained here (231 structures)** | **31.72%** | **[25.7%, 42.9%]** | [28.3%, 35.5%] | 34.23 |
+| Pretrained, full PDB (Dauparas et al. 2022) | 55.74% | [52.0%, 57.4%] | [54.3%, 57.1%] | 4.00 |
+
+Clustering widens the trained model's interval by 2.4 times and the pretrained model's by 2.0.
+**No conclusion here changes.** The ordering is unaffected, and the paired difference, resampling
+clusters, is **+24.1 points with a 95% CI of [13.0, 30.0]**, which excludes zero. An earlier
+version of this README reported only the structure-resampled intervals, which overstated the
+precision of every recovery figure in this table.
 
 ### The split is the result
 

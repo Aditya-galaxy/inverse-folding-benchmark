@@ -201,7 +201,15 @@ def recovery_ci_over_structures(model, items, device="cpu", n_orders=10, n_boot=
     """Point estimate and 95% interval, resampling structures rather than residues.
 
     Residues within one protein share a fold, a composition and a crystallography run, so they are
-    not independent observations; the structure is the unit of evidence."""
+    not independent observations; the structure is the unit of evidence.
+
+    That argument does not stop at the structure, and this interval is therefore too narrow. Near
+    identical structures are not independent either, which is why cluster_by_similarity above
+    builds the split: the 60 test structures occupy only 27 clusters and the largest holds 20
+    HIV-1 protease entries, so resampling structures counts those 20 as 20 pieces of evidence.
+    scripts/cluster_interval.py recomputes the interval over clusters from the per-structure
+    recoveries returned here; it comes out about 2.4 times wider and changes no conclusion. Quote
+    the cluster interval."""
     torch.manual_seed(seed)
     per = []
     for item in items:
