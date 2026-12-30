@@ -1,0 +1,79 @@
+{
+  "n_test_structures": 60,
+  "n_test_clusters": 27,
+  "cluster_sizes": [
+    20,
+    8,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "n_bootstrap": 10000,
+  "seed": 0,
+  "models": {
+    "trained": {
+      "recovery": 0.3170834208867409,
+      "ci_over_structures": [
+        0.2826494857498096,
+        0.3552021361669126
+      ],
+      "ci_over_clusters": [
+        0.25661967396722135,
+        0.4290024061379821
+      ],
+      "width_structures": 0.07255265041710302,
+      "width_clusters": 0.17238273217076072,
+      "published_ci_over_structures": [
+        0.2826494857498096,
+        0.3552021361669126
+      ]
+    },
+    "pretrained_full_pdb": {
+      "recovery": 0.5576591720949781,
+      "ci_over_structures": [
+        0.5434098568383008,
+        0.571470555608286
+      ],
+      "ci_over_clusters": [
+        0.5196047599421687,
+        0.5743430195041264
+      ],
+      "width_structures": 0.028060698769985182,
+      "width_clusters": 0.05473825956195766,
+      "published_ci_over_structures": [
+        0.5434098568383008,
+        0.571470555608286
+      ]
+    }
+  },
+  "paired_pretrained_minus_trained_over_clusters": {
+    "n_structures": 60,
+    "difference": 0.24057575120823715,
+    "ci": [
+      0.1303773380493606,
+      0.29947241703258337
+    ]
+  }
+}
